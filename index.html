@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lucille • لوسيل | أسطورة العناية النباتية الفاخرة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg: #FAF6F2;
+      --surface: #FFFFFF;
+      --surface-soft: #F5ECE6;
+      --dark: #1E1B18;
+      --accent: #A66A58;
+      --accent-dark: #8C5343;
+      --gold: #C59D5F;
+      --text: #2C2520;
+      --muted: #786D65;
+      --border: #EAE0D8;
+      --success: #2E7D5B;
+      --radius: 20px;
+      --shadow: 0 10px 30px rgba(30, 27, 24, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 60px; }
+    .serif { font-family: 'Playfair Display', serif; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border); padding: 10px 16px;
+    }
+    .nav-wrap {
+      max-width: 1100px; margin: auto; display: flex;
+      align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+    .logo-box {
+      width: 42px; height: 42px; border-radius: 12px; background: var(--dark);
+      border: 2px solid var(--gold); color: #F5E6CC; display: grid; place-items: center;
+      font-size: 22px; font-weight: 700;
+    }
+    .brand-title { font-size: 18px; font-weight: 800; line-height: 1.1; }
+    .brand-sub { font-size: 11px; color: var(--muted); }
+
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .pill-btn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      padding: 7px 13px; border-radius: 999px; font-size: 13px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: .2s;
+    }
+    .pill-btn:hover { border-color: var(--accent); background: var(--surface-soft); }
+    .pill-btn.admin-btn { background: var(--dark); color: #F5E6CC; border-color: var(--gold); }
+    .cart-badge {
+      background: var(--accent); color: #fff; font-size: 11px;
+      min-width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center;
+    }
+
+    /* Main Container */
+    main { max-width: 1100px; margin: 20px auto; padding: 0 16px; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F7EDE6 100%);
+      border: 1px solid var(--border); border-radius: 28px; padding: 28px 22px;
+      box-shadow: var(--shadow); text-align: center; margin-bottom: 18px;
+    }
+    .hero-badge {
+      display: inline-block; background: #fff; border: 1px solid var(--border);
+      color: var(--accent-dark); padding: 5px 14px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; margin-bottom: 14px;
+    }
+    .hero h1 { font-size: clamp(26px, 5vw, 40px); font-weight: 800; line-height: 1.25; margin-bottom: 10px; }
+    .hero h1 span { color: var(--gold); }
+    .hero p { color: var(--muted); max-width: 620px; margin: 0 auto 20px; font-size: 15px; }
+    .cta-row { display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--dark); color: #fff; border: none; padding: 12px 26px;
+      border-radius: 999px; font-weight: 700; font-size: 15px; cursor: pointer; transition: .2s;
+    }
+    .btn-primary:hover { background: var(--accent); transform: translateY(-1px); }
+
+    /* Trust Features */
+    .features-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px; margin-bottom: 18px;
+    }
+    .feature-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 14px; text-align: center; font-size: 13px; font-weight: 700;
+    }
+    .feature-card span { display: block; font-size: 22px; margin-bottom: 4px; }
+
+    /* Shipping Bar */
+    .shipping-bar {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 14px 18px; margin-bottom: 26px;
+    }
+    .shipping-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+    .progress-track { height: 8px; background: var(--surface-soft); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--gold)); width: 0%; transition: .3s; }
+
+    /* Section Title & Filters */
+    .section-head { text-align: center; margin-bottom: 18px; }
+    .section-head h2 { font-size: 24px; font-weight: 800; }
+    .section-head p { color: var(--muted); font-size: 13px; }
+    .filters { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 16px 0 24px; }
+    .filter-btn {
+      border: 1px solid var(--border); background: var(--surface); padding: 8px 18px;
+      border-radius: 999px; font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .filter-btn.active { background: var(--dark); color: #fff; border-color: var(--dark); }
+
+    /* Products Grid */
+    .products-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px;
+    }
+    .product-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
+      overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column;
+    }
+    .product-visual {
+      position: relative; height: 210px; display: grid; place-items: center;
+      background: linear-gradient(180deg, #FDFBF9, #F5ECE6); padding: 18px;
+    }
+    .tag-right {
+      position: absolute; top: 12px; right: 12px; background: var(--accent); color: #fff;
+      padding: 4px 12px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    }
+    .rating-left {
+      position: absolute; top: 12px; left: 12px; background: var(--dark); color: #fff;
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    }
+    .bottle-mock {
+      width: 110px; height: 145px; border-radius: 18px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center; padding: 10px;
+      border: 1px solid rgba(0,0,0,0.08); box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+    }
+    .bottle-mock .b-brand { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; }
+    .bottle-mock .b-type { font-size: 10px; opacity: .85; margin-top: 4px; }
+
+    .product-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+    .p-cat { color: var(--accent); font-size: 12px; font-weight: 700; }
+    .p-title { font-size: 18px; font-weight: 800; margin: 4px 0 6px; }
+    .p-desc { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+
+    .price-box {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 16px;
+      padding: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 12px;
+    }
+    .old-price { font-size: 12px; color: var(--muted); text-decoration: line-through; display: block; }
+    .new-price { font-size: 17px; font-weight: 800; color: var(--dark); }
+    .add-btn {
+      background: var(--accent); color: #fff; border: none; padding: 10px 16px;
+      border-radius: 12px; font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .add-btn:hover { background: var(--accent-dark); }
+
+    details.acc { border-top: 1px solid var(--border); padding: 9px 0; font-size: 13px; }
+    details.acc summary { cursor: pointer; font-weight: 700; list-style: none; display: flex; justify-content: space-between; }
+    details.acc p { color: var(--muted); margin-top: 6px; font-size: 12px; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(30,27,24,0.55); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; z-index: 200; padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface); border-radius: 24px; width: 100%; max-width: 640px;
+      max-height: 90vh; overflow-y: auto; padding: 22px; box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    }
+    .modal-head {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px;
+    }
+    .close-btn {
+      background: var(--surface-soft); border: none; width: 34px; height: 34px;
+      border-radius: 50%; font-size: 18px; cursor: pointer; font-weight: 700;
+    }
+
+    /* Cart & Checkout */
+    .cart-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 10px 0; border-bottom: 1px solid var(--border);
+    }
+    .qty-ctrl { display: flex; align-items: center; gap: 8px; }
+    .qty-ctrl button {
+      width: 26px; height: 26px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg); cursor: pointer; font-weight: 800;
+    }
+    .form-grid { display: grid; gap: 10px; margin-top: 14px; }
+    .input {
+      width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--bg); font-size: 14px; outline: none;
+    }
+    .input:focus { border-color: var(--accent); background: #fff; }
+
+    /* Payment Options */
+    .pay-methods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+    .pay-opt {
+      border: 1.5px solid var(--border); border-radius: 14px; padding: 10px 8px;
+      text-align: center; cursor: pointer; font-size: 12px; font-weight: 700; background: var(--bg);
+    }
+    .pay-opt.active { border-color: var(--accent); background: #FDF4F0; color: var(--accent-dark); }
+    .pay-opt span { display: block; font-size: 20px; margin-bottom: 3px; }
+    .card-panel {
+      background: linear-gradient(135deg, #23201E, #3A322C); color: #fff;
+      padding: 16px; border-radius: 16px; margin-bottom: 12px; display: none;
+    }
+    .card-panel.show { display: block; }
+    .card-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .card-panel input {
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25);
+      color: #fff; padding: 9px 12px; border-radius: 10px; width: 100%; font-size: 13px;
+    }
+    .card-panel input::placeholder { color: rgba(255,255,255,0.65); }
+
+    /* Admin Dashboard */
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .tab-btn {
+      flex: 1; min-width: 120px; padding: 10px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--bg); font-weight: 700; cursor: pointer; font-size: 13px;
+    }
+    .tab-btn.active { background: var(--dark); color: #F5E6CC; border-color: var(--gold); }
+    .ph-card {
+      border: 1px solid var(--border); border-radius: 16px; padding: 14px;
+      margin-bottom: 12px; background: var(--bg);
+    }
+    .ph-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+    .qr-box { background: #fff; padding: 8px; border-radius: 12px; border: 1px solid var(--border); display: inline-block; }
+    .mini-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+    .mini-btn {
+      border: 1px solid var(--border); background: #fff; padding: 6px 10px;
+      border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .mini-btn.gold { background: var(--dark); color: #F5E6CC; border-color: var(--gold); }
+    .mini-btn.green { background: var(--success); color: #fff; border: none; }
+
+    .status-badge {
+      padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      background: #E8F5EE; color: var(--success);
+    }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: var(--dark); color: #fff; padding: 10px 20px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; z-index: 999; display: none; box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <a href="#" class="brand">
+      <div class="logo-box serif">L</div>
+      <div>
+        <div class="brand-title"><span class="serif">Lucille</span> • لوسيل</div>
+        <div class="brand-sub">أسطورة العناية النباتية الفاخرة</div>
+      </div>
+    </a>
+    <div class="nav-actions">
+      <button class="pill-btn" id="currencyBtn" onclick="cycleCurrency()">ل.س</button>
+      <button class="pill-btn" onclick="openCart()">🛍️ السلة <span class="cart-badge" id="cartCount">0</span></button>
+      <button class="pill-btn admin-btn" onclick="openAdmin()">⚙️ لوحة الصيادلة والـ QR</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-badge">✦ إصدار إسطنبول الذهبي • شحن وتوصيل لجميع المحافظات</div>
+    <h1>إشراقة ملكية تُحاكي <span>الأسطورة</span></h1>
+    <p>تركيبات Lucille Cosmetic النباتية 100% للعناية بالبشرة والجسم، بلمسة مخملية وفحص فوري قبل الاستلام ودفع إلكتروني آمن أو عبر واتساب.</p>
+    <div class="cta-row">
+      <button class="btn-primary" onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">استكشفي التشكيلة ↓</button>
+      <span style="font-size:13px;font-weight:700;color:var(--muted)">★ 4.9 تقييم • خالٍ من SLS</span>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features-grid">
+    <div class="feature-card"><span>🌿</span>نباتي 100%</div>
+    <div class="feature-card"><span>💳</span>فيزا / شام كاش / عند الاستلام</div>
+    <div class="feature-card"><span>👁️</span>فحص قبل الاستلام</div>
+    <div class="feature-card"><span>🚚</span>توصيل سريع ومضمون</div>
+  </section>
+
+  <!-- Free Shipping Bar -->
+  <section class="shipping-bar">
+    <div class="shipping-top">
+      <span id="shippingText">متبقي 540,000 ل.س للحصول على توصيل مجاني 🚚</span>
+      <span id="shippingPct">0%</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="shippingFill"></div></div>
+  </section>
+
+  <!-- Catalog -->
+  <section id="catalog">
+    <div class="section-head">
+      <h2>التشكيلة الأسطورية • <span class="serif">Lucille</span></h2>
+      <p>افتحي القوائم المنسدلة تحت كل منتج للاطلاع على التركيبة والروتين</p>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterProducts('all', this)">الكل (4)</button>
+      <button class="filter-btn" onclick="filterProducts('skin', this)">العناية بالبشرة</button>
+      <button class="filter-btn" onclick="filterProducts('body', this)">العناية بالجسم</button>
+    </div>
+
+    <div class="products-grid" id="productsGrid"></div>
+  </section>
+</main>
+
+<!-- Cart & Checkout Modal -->
+<div class="modal-backdrop" id="cartModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>🛍️ سلة المشتريات وإتمام الطلب</h3>
+      <button class="close-btn" onclick="closeModal('cartModal')">×</button>
+    </div>
+    <div id="cartItems"></div>
+    <div style="display:flex;justify-content:space-between;font-weight:800;font-size:17px;margin:14px 0;padding-top:10px;border-top:1px solid var(--border)">
+      <span>الإجمالي:</span>
+      <span id="cartTotal">0</span>
+    </div>
+
+    <div class="form-grid">
+      <input class="input" id="custName" placeholder="الاسم الكامل *" />
+      <input class="input" id="custPhone" placeholder="رقم الهاتف / واتساب *" />
+      <input class="input" id="custAddress" placeholder="المدينة والعنوان التفصيلي *" />
+    </div>
+
+    <h4 style="margin-top:16px;font-size:14px">طريقة الدفع:</h4>
+    <div class="pay-methods">
+      <div class="pay-opt active" onclick="selectPayment('فيزا / ماستركارد', this)"><span>💳</span>Visa / Master</div>
+      <div class="pay-opt" onclick="selectPayment('شام كاش', this)"><span>📱</span>شام كاش</div>
+      <div class="pay-opt" onclick="selectPayment('الدفع عند الاستلام', this)"><span>💵</span>عند الاستلام</div>
+    </div>
+
+    <!-- Visa / Mastercard Interactive Box -->
+    <div class="card-panel show" id="cardPanel">
+      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:8px;color:#F5E6CC">
+        <span>🔒 دفع إلكتروني آمن (Visa / Mastercard)</span>
+        <span>3D Secure</span>
+      </div>
+      <input id="cardNum" maxlength="19" placeholder="رقم البطاقة: 4532 •••• •••• ••••" />
+      <div class="card-row">
+        <input id="cardExp" maxlength="5" placeholder="MM/YY" />
+        <input id="cardCvv" maxlength="4" placeholder="CVV" />
+      </div>
+    </div>
+
+    <button class="btn-primary" style="width:100%;margin-top:6px" onclick="submitOrder()">
+      تأكيد الطلب وإرساله عبر واتساب الشركة ✓
+    </button>
+  </div>
+</div>
+
+<!-- Admin & Pharmacist QR Dashboard Modal -->
+<div class="modal-backdrop" id="adminModal">
+  <div class="modal" style="max-width:740px">
+    <div class="modal-head">
+      <div>
+        <h3>⚙️ لوحة تحكم الشركة — الصيادلة والـ QR</h3>
+        <small style="color:var(--muted)">توليد روابط وباركود خاص لكل صيدلاني وتتبع مبيعاته بصمت</small>
+      </div>
+      <button class="close-btn" onclick="closeModal('adminModal')">×</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('qrTab', this)">🔗 مولّد QR الصيادلة</button>
+      <button class="tab-btn" onclick="switchTab('ordersTab', this)">📦 الطلبات الواردة</button>
+      <button class="tab-btn" onclick="switchTab('statsTab', this)">📊 تقارير الصيادلة</button>
+    </div>
+
+    <!-- Tab 1: QR Generator -->
+    <div id="qrTab">
+      <div style="background:var(--bg);padding:14px;border-radius:16px;border:1px solid var(--border);margin-bottom:16px">
+        <h4 style="margin-bottom:10px;font-size:14px">إضافة صيدلاني جديد وتوليد باركود خاص به:</h4>
+        <div class="form-grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin-top:0">
+          <input class="input" id="phName" placeholder="اسم الصيدلاني (مثلاً: د. أحمد العلي)" />
+          <input class="input" id="phShop" placeholder="اسم الصيدلية والمدينة" />
+        </div>
+        <button class="btn-primary" style="margin-top:10px;padding:9px 20px;font-size:13px" onclick="addPharmacist()">
+          + توليد رابط و QR للصيدلاني
+        </button>
+      </div>
+      <div id="pharmacistsList"></div>
+    </div>
+
+    <!-- Tab 2: Orders -->
+    <div id="ordersTab" style="display:none">
+      <div id="ordersList"></div>
+    </div>
+
+    <!-- Tab 3: Stats -->
+    <div id="statsTab" style="display:none">
+      <div id="statsList"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const COMPANY_WHATSAPP = "963992761156";
+  const FREE_SHIP_SYP = 540000;
+
+  const currencies = [
+    { code: 'SYP', label: 'ل.س', rate: 1 },
+    { code: 'USD', label: '$', rate: 1 / 14000 },
+    { code: 'TRY', label: '₺', rate: 1 / 400 }
+  ];
+  let currIdx = 0;
+  let selectedPayment = 'فيزا / ماستركارد';
+
+  const products = [
+    {
+      id: 1, cat: 'skin', catLabel: 'العناية بالبشرة • 30 مل', badge: 'الأكثر مبيعاً', rating: '4.9',
+      name: 'سيروم فيتامين C والكولاجين',
+      desc: 'سيروم خفيف للبشرة الباهتة يحتوي على 7% فيتامين C و1% كولاجين متحلّل لإشراقة فورية وتوحيد اللون.',
+      price: 324000, oldPrice: 392000, color: '#FFFDF7', textColor: '#8C6239', bottleLabel: 'VITAMIN C SERUM',
+      ingredients: 'فيتامين C مستقر 7%، كولاجين نباتي متحلّل 1%، هيالورونيك أسيد، مستخلص البابونج.',
+      routine: 'يُوضع 3-4 قطرات صباحاً بعد الغسول وقبل المرطّب والواقي الشمسي.'
+    },
+        {
+      id: 2, cat: 'body', catLabel: 'العناية بالجسم • 250 غ', badge: 'انتعاش عشبي', rating: '4.8',
+      name: 'مقشّر الجسم بالشاي الأخضر والألوفيرا',
+      desc: 'رائحة منعشة تستحضر أوراق الشاي، مع بلورات سكر خضراء وزيت اللوز الحلو ومستخلصي الشاي الأخضر والألوفيرا.',
+      price: 230000, oldPrice: 284000, color: '#4E8C42', textColor: '#FFFFFF', bottleLabel: 'GREEN TEA SCRUB',
+      ingredients: 'بلورات سكر طبيعية، مستخلص الشاي الأخضر، جل الألوفيرا، زيت اللوز الحلو، فيتامين E.',
+      routine: 'يُدلّك بحركات دائرية على بشرة مبلّلة أثناء الاستحمام مرتين أسبوعياً ثم يُشطف بماء فاتر.'
+    },
+    {
+      id: 3, cat: 'body', catLabel: 'العناية بالجسم • 250 غ', badge: 'مقشّر القهوة', rating: '5.0',
+      name: 'مقشّر الجسم بقهوة أرابيكا',
+      desc: 'تفوح رائحة البنّ المحمّص فور فتح العبوة، ببلورات سكر طبيعية ومستخلص حبوب البن وزيت اللوز الحلو لنعومة حريرية.',
+      price: 230000, oldPrice: 284000, color: '#7D4728', textColor: '#FFFFFF', bottleLabel: 'COFFEE ARABICA',
+      ingredients: 'بن أرابيكا مطحون، سكر قصب ناعم، زيت اللوز الحلو، زبدة الشيا.',
+      routine: 'يُستخدم أثناء الاستحمام لتنشيط الدورة الدموية وتنعيم البشرة، يُترك دقيقتين ثم يُغسل.'
+    },
+    {
+      id: 4, cat: 'skin', catLabel: 'العناية بالبشرة • 200 مل', badge: 'خالٍ من SLS', rating: '4.9',
+      name: 'جل تنظيف الوجه للبشرة الجافة والمختلطة',
+      desc: 'غسول لطيف خالٍ من السلفات ينظّف المسام بعمق دون التسبّب بجفاف البشرة، معزز بالبانثينول.',
+      price: 215000, oldPrice: 260000, color: '#EEF2C6', textColor: '#2E5955', bottleLabel: 'CLEANSING GEL',
+      ingredients: 'بانثينول (فيتامين B5)، غليسيرين نباتي، خلاصة الشاي الأبيض، تركيبة خالية تماماً من SLS.',
+      routine: 'يُستخدم صباحاً ومساءً على وجه مبلّل، يُدلّك بلطف لمدة 30 ثانية ثم يُشطف.'
+    }
+  ];
+
+  // Persistent Demo State
+  let cart = JSON.parse(localStorage.getItem('lucille_cart') || '[]');
+  let pharmacists = JSON.parse(localStorage.getItem('lucille_pharmacists') || JSON.stringify([
+    { id: 'PH-101', name: 'د. أحمد العلي', shop: 'صيدلية الشفاء - إسطنبول', active: true },
+    { id: 'PH-102', name: 'د. سارة الحسن', shop: 'صيدلية النور - دمشق', active: true }
+  ]));
+  let orders = JSON.parse(localStorage.getItem('lucille_orders') || '[]');
+
+  // Silent Pharmacist Tracking via URL (?ph=PH-101)
+  function checkReferralFromURL() {
+    const params = new URLSearchParams(window.location.search);
+    const phId = params.get('ph');
+    if (phId) {
+      const found = pharmacists.find(p => p.id === phId && p.active);
+      if (found) {
+        localStorage.setItem('lucille_ref_ph', JSON.stringify(found));
+      }
+    }
+  }
+  function getActiveReferral() {
+    const raw = localStorage.getItem('lucille_ref_ph');
+    return raw ? JSON.parse(raw) : null;
+  }
+
+  function formatPrice(syp) {
+    const c = currencies[currIdx];
+    const val = syp * c.rate;
+    if (c.code === 'SYP') return Math.round(val).toLocaleString('en-US') + ' ل.س';
+    return (c.code === 'USD' ? '$' : '₺') + val.toFixed(1);
+  }
+
+  function cycleCurrency() {
+    currIdx = (currIdx + 1) % currencies.length;
+    document.getElementById('currencyBtn').textContent = currencies[currIdx].label;
+    renderProducts(currentFilter);
+    updateCartUI();
+  }
+
+  let currentFilter = 'all';
+  function filterProducts(cat, btn) {
+    currentFilter = cat;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    renderProducts(cat);
+  }
+
+  function renderProducts(cat = 'all') {
+    const grid = document.getElementById('productsGrid');
+    const list = cat === 'all' ? products : products.filter(p => p.cat === cat);
+    grid.innerHTML = list.map(p => `
+      <article class="product-card">
+        <div class="product-visual">
+          <span class="tag-right">${p.badge}</span>
+          <span class="rating-left">★ ${p.rating}</span>
+          <div class="bottle-mock" style="background:${p.color};color:${p.textColor}">
+            <div class="b-brand">Lucille.</div>
+            <div class="b-type">${p.bottleLabel}</div>
+          </div>
+        </div>
+        <div class="product-body">
+          <div class="p-cat">${p.catLabel}</div>
+          <h3 class="p-title">${p.name}</h3>
+          <p class="p-desc">${p.desc}</p>
+          <div class="price-box">
+            <div>
+              <span class="old-price">${formatPrice(p.oldPrice)}</span>
+              <span class="new-price">${formatPrice(p.price)}</span>
+            </div>
+            <button class="add-btn" onclick="addToCart(${p.id})">+ أضيفي للسلة</button>
+          </div>
+          <details class="acc">
+            <summary><span>ملاحظات التركيبة وأبرز المكوّنات</span><span>+</span></summary>
+            <p>${p.ingredients}</p>
+          </details>
+          <details class="acc">
+            <summary><span>روتين العناية وطريقة الاستخدام</span><span>+</span></summary>
+            <p>${p.routine}</p>
+          </details>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  function addToCart(id) {
+    const item = cart.find(c => c.id === id);
+    if (item) item.qty++;
+    else cart.push({ id, qty: 1 });
+    localStorage.setItem('lucille_cart', JSON.stringify(cart));
+    updateCartUI();
+    showToast('تمت الإضافة إلى السلة ✓');
+  }
+
+  function changeQty(id, delta) {
+    const item = cart.find(c => c.id === id);
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+    localStorage.setItem('lucille_cart', JSON.stringify(cart));
+    updateCartUI();
+    renderCartModal();
+  }
+
+  function getCartTotalSYP() {
+    return cart.reduce((sum, item) => {
+      const p = products.find(x => x.id === item.id);
+      return sum + (p ? p.price * item.qty : 0);
+    }, 0);
+  }
+
+  function updateCartUI() {
+    const count = cart.reduce((s, i) => s + i.qty, 0);
+    document.getElementById('cartCount').textContent = count;
+    const total = getCartTotalSYP();
+    const pct = Math.min(100, Math.round((total / FREE_SHIP_SYP) * 100));
+    document.getElementById('shippingFill').style.width = pct + '%';
+    document.getElementById('shippingPct').textContent = pct + '%';
+    document.getElementById('shippingText').textContent =
+      total >= FREE_SHIP_SYP
+        ? '🎉 مبروك! حصلتِ على توصيل مجاني لطلبك'
+        : `متبقي ${formatPrice(FREE_SHIP_SYP - total)} للحصول على توصيل مجاني 🚚`;
+  }
+
+  function openCart() { renderCartModal(); document.getElementById('cartModal').classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+  function renderCartModal() {
+    const box = document.getElementById('cartItems');
+    if (!cart.length) {
+      box.innerHTML = '<p style="text-align:center;color:var(--muted);padding:16px">السلة فارغة حالياً.</p>';
+      document.getElementById('cartTotal').textContent = formatPrice(0);
+      return;
+    }
+    box.innerHTML = cart.map(item => {
+      const p = products.find(x => x.id === item.id);
+      return `
+        <div class="cart-item">
+          <div>
+            <div style="font-weight:700;font-size:14px">${p.name}</div>
+            <div style="font-size:12px;color:var(--muted)">${formatPrice(p.price)} × ${item.qty}</div>
+          </div>
+          <div class="qty-ctrl">
+            <button onclick="changeQty(${p.id}, -1)">-</button>
+            <strong>${item.qty}</strong>
+            <button onclick="changeQty(${p.id}, 1)">+</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+    document.getElementById('cartTotal').textContent = formatPrice(getCartTotalSYP());
+  }
+
+  function selectPayment(method, el) {
+    selectedPayment = method;
+    document.querySelectorAll('.pay-opt').forEach(o => o.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('cardPanel').classList.toggle('show', method === 'فيزا / ماستركارد');
+  }
+
+  function submitOrder() {
+    if (!cart.length) return showToast('السلة فارغة! أضيفي منتجاً أولاً');
+    const name = document.getElementById('custName').value.trim();
+    const phone = document.getElementById('custPhone').value.trim();
+    const address = document.getElementById('custAddress').value.trim();
+    if (!name || !phone || !address) return showToast('يرجى تعبئة الاسم والهاتف والعنوان');
+
+    const refPh = getActiveReferral();
+    const totalSYP = getCartTotalSYP();
+    const itemsList = cart.map(i => {
+      const p = products.find(x => x.id === i.id);
+      return { name: p.name, qty: i.qty, price: p.price };
+    });
+
+    const newOrder = {
+      id: 'ORD-' + Math.floor(1000 + Math.random() * 9000),
+      date: new Date().toLocaleString('ar-SY'),
+      customer: { name, phone, address },
+      items: itemsList,
+      totalSYP,
+      payment: selectedPayment,
+      pharmacist: refPh ? { id: refPh.id, name: refPh.name, shop: refPh.shop } : null,
+      status: 'جديد'
+    };
+
+    orders.unshift(newOrder);
+    localStorage.setItem('lucille_orders', JSON.stringify(orders));
+
+    // Build WhatsApp Message to Company
+    const itemsText = itemsList.map(i => `• ${i.name} (العدد: ${i.qty})`).join('\n');
+    const phText = refPh
+      ? `👨‍⚕️ *عن طريق الصيدلاني:* ${refPh.name} (${refPh.shop})\n🏷️ *المرجع:* ${refPh.id}`
+      : `🌐 *المصدر:* زائر مباشر للموقع`;
+
+    const msg = `✨ *طلب جديد من موقع Lucille • لوسيل* ✨\n` +
+      `رقم الطلب: ${newOrder.id}\n` +
+      `👤 الزبون: ${name}\n📞 الهاتف: ${phone}\n📍 العنوان: ${address}\n` +
+      `💳 طريقة الدفع: ${selectedPayment}\n\n` +
+      `🛍️ *المنتجات المطلوبة:*\n${itemsText}\n\n` +
+      `💰 *الإجمالي:* ${formatPrice(totalSYP)}\n` +
+      `-------------------------\n${phText}`;
+
+    cart = [];
+    localStorage.setItem('lucille_cart', '[]');
+    updateCartUI();
+    closeModal('cartModal');
+    showToast('تم تسجيل الطلب بنجاح! جاري تحويلك لواتساب الشركة...');
+    window.open(`https://wa.me/${COMPANY_WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+
+  /* Admin Dashboard Logic */
+  function openAdmin() {
+    document.getElementById('adminModal').classList.add('open');
+    renderPharmacists();
+    renderOrders();
+    renderStats();
+  }
+
+  function switchTab(tabId, btn) {
+    ['qrTab', 'ordersTab', 'statsTab'].forEach(id => document.getElementById(id).style.display = id === tabId ? 'block' : 'none');
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    if (tabId === 'ordersTab') renderOrders();
+    if (tabId === 'statsTab') renderStats();
+  }
+
+  function addPharmacist() {
+    const name = document.getElementById('phName').value.trim();
+    const shop = document.getElementById('phShop').value.trim() || 'صيدلية شريكة';
+    if (!name) return showToast('اكتب اسم الصيدلاني أولاً');
+    const id = 'PH-' + (101 + pharmacists.length);
+    pharmacists.unshift({ id, name, shop, active: true });
+    localStorage.setItem('lucille_pharmacists', JSON.stringify(pharmacists));
+    document.getElementById('phName').value = '';
+    document.getElementById('phShop').value = '';
+    renderPharmacists();
+    showToast(`تم توليد رابط و QR للصيدلاني ${name} ✓`);
+  }
+
+  function getPhUrl(id) {
+    const base = window.location.href.split('?')[0];
+    return `${base}?ph=${id}`;
+  }
+
+  function renderPharmacists() {
+    const box = document.getElementById('pharmacistsList');
+    box.innerHTML = pharmacists.map(ph => {
+      const url = getPhUrl(ph.id);
+      return `
+        <div class="ph-card">
+          <div class="ph-top">
+            <div style="flex:1">
+              <div style="font-weight:800;font-size:15px">${ph.name} <span class="status-badge">${ph.id}</span></div>
+              <div style="font-size:12px;color:var(--muted);margin:2px 0 6px">${ph.shop}</div>
+              <div style="font-size:11px;color:var(--accent-dark);word-break:break-all;background:#fff;padding:6px 8px;border-radius:8px;border:1px solid var(--border)">${url}</div>
+              <div class="mini-actions">
+                <button class="mini-btn" onclick="copyText('${url}')">📋 نسخ الرابط</button>
+                <button class="mini-btn gold" onclick="downloadQR('qr-${ph.id}', '${ph.id}')">⬇️ تحميل QR للطباعة</button>
+                <button class="mini-btn green" onclick="simulateScan('${ph.id}')">📱 تجربة المسح كزبون</button>
+              </div>
+            </div>
+            <div class="qr-box" id="qr-${ph.id}"></div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    pharmacists.forEach(ph => {
+      const el = document.getElementById(`qr-${ph.id}`);
+      if (el && typeof QRCode !== 'undefined') {
+        new QRCode(el, { text: getPhUrl(ph.id), width: 92, height: 92, colorDark: "#1E1B18", colorLight: "#ffffff" });
+      }
+    });
+  }
+
+  function simulateScan(id) {
+    const ph = pharmacists.find(p => p.id === id);
+    if (!ph) return;
+    localStorage.setItem('lucille_ref_ph', JSON.stringify(ph));
+    closeModal('adminModal');
+    showToast(`تمت محاكاة دخول زبون عبر باركود (${ph.name}) — جرّب الطلب الآن!`);
+  }
+
+  function downloadQR(containerId, filename) {
+    const canvas = document.querySelector(`#${containerId} canvas`);
+    if (!canvas) return showToast('تعذر تحميل الصورة');
+    const link = document.createElement('a');
+    link.download = `Lucille-QR-${filename}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  }
+
+  function copyText(text) {
+    navigator.clipboard.writeText(text);
+    showToast('تم نسخ الرابط بنجاح ✓');
+  }
+
+  function updateOrderStatus(orderId, newStatus) {
+    const o = orders.find(x => x.id === orderId);
+    if (o) {
+      o.status = newStatus;
+      localStorage.setItem('lucille_orders', JSON.stringify(orders));
+      renderStats();
+      showToast('تم تحديث حالة الطلب');
+    }
+  }
+
+  function renderOrders() {
+    const box = document.getElementById('ordersList');
+    if (!orders.length) {
+      box.innerHTML = '<p style="text-align:center;color:var(--muted);padding:20px">لا توجد طلبات بعد. جرّب الضغط على "تجربة المسح كزبون" ثم أتمم طلباً تجريبياً.</p>';
+      return;
+    }
+    box.innerHTML = orders.map(o => `
+      <div class="ph-card">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:6px">
+          <strong>${o.id} — ${o.customer.name} (${o.customer.phone})</strong>
+          <select class="mini-btn" onchange="updateOrderStatus('${o.id}', this.value)">
+            ${['جديد', 'قيد التوصيل', 'تم التسليم', 'ملغي'].map(s => `<option ${o.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+          </select>
+        </div>
+        <div style="font-size:12px;color:var(--muted)">📍 ${o.customer.address} | 💳 ${o.payment}</div>
+        <div style="font-size:13px;margin:6px 0">🛍️ ${o.items.map(i => `${i.name} (×${i.qty})`).join(' + ')}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;padding-top:6px;border-top:1px solid var(--border)">
+          <span>${o.pharmacist ? `👨‍⚕️ الصيدلاني: ${o.pharmacist.name} (${o.pharmacist.id})` : '🌐 زائر مباشر'}</span>
+          <span style="color:var(--accent-dark)">${formatPrice(o.totalSYP)}</span>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function renderStats() {
+    const box = document.getElementById('statsList');
+    box.innerHTML = pharmacists.map(ph => {
+      const phOrders = orders.filter(o => o.pharmacist && o.pharmacist.id === ph.id);
+      const delivered = phOrders.filter(o => o.status === 'تم التسليم');
+      const totalPieces = phOrders.reduce((s, o) => s + o.items.reduce((a, b) => a + b.qty, 0), 0);
+      const totalValue = phOrders.reduce((s, o) => s + o.totalSYP, 0);
+      return `
+        <div class="ph-card">
+          <div style="font-weight:800">${ph.name} <span class="status-badge">${ph.id}</span></div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:8px">${ph.shop}</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:12px">
+            <div style="background:#fff;padding:8px;border-radius:10px"><strong>${phOrders.length}</strong><br>إجمالي الطلبات</div>
+            <div style="background:#fff;padding:8px;border-radius:10px"><strong>${totalPieces}</strong><br>قطعة مباعة</div>
+            <div style="background:#fff;padding:8px;border-radius:10px"><strong>${delivered.length}</strong><br>تم تسليمها</div>
+          </div>
+          <div style="margin-top:8px;font-size:13px;font-weight:700;color:var(--accent-dark)">إجمالي المبيعات: ${formatPrice(totalValue)}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.display = 'block';
+    clearTimeout(window._t);
+    window._t = setTimeout(() => t.style.display = 'none', 3200);
+  }
+
+  // Init
+  checkReferralFromURL();
+  renderProducts();
+  updateCartUI();
+</script>
+</body>
+</html>
